@@ -110,8 +110,6 @@ Reglas en [config/wazuh/local_rules.xml](config/wazuh/local_rules.xml).
 | Respuesta activa / bloqueo en MikroTik | ⬜ |
 | Hardening del router | ⬜ |
 
-> Actualizá esta tabla a medida que avances (✅ hecho · 🟨 en curso · ⬜ pendiente).
-
 ---
 
 ## Cómo reproducirlo

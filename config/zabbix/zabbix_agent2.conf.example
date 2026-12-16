@@ -1,0 +1,7 @@
+# Líneas a ajustar en /etc/zabbix/zabbix_agent2.conf de la víctima.
+# El resto del archivo queda como viene por defecto.
+
+Server=172.17.50.109
+ServerActive=172.17.50.109
+# Tiene que coincidir EXACTAMENTE con el "Host name" creado en Zabbix
+Hostname=victima01

@@ -1,0 +1,14 @@
+# Líneas de ejemplo para pegar en /var/ossec/bin/wazuh-logtest
+# Resultado esperado al lado de cada una.
+
+# -> Rule id: 100100 (escaneo de puertos)
+firewall,info PORTSCAN input: proto TCP (SYN), 172.17.50.109:44321->172.17.50.107:80
+
+# -> Rule id: 100104 (honeypot)
+firewall,info HONEYPOT input: proto TCP (SYN), 172.17.50.120:51515->172.17.50.107:23
+
+# -> Rule id: 100101 (login administrativo)
+system,info,account user admin logged in from 172.17.50.106 via winbox
+
+# -> Rule id: 100102 (login fallido). Pegar 5 veces seguidas para ver la 100103.
+system,error,critical login failure for user admin from 172.17.50.120 via ssh

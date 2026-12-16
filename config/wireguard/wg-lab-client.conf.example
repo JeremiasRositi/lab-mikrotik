@@ -1,0 +1,12 @@
+# Ejemplo de configuración del cliente WireGuard (app de PC o celular).
+# NO commitear el archivo real con claves.
+
+[Interface]
+PrivateKey = CLAVE_PRIVADA_DEL_CLIENTE
+Address = 10.99.0.2/24
+
+[Peer]
+PublicKey = CLAVE_PUBLICA_DEL_ROUTER
+Endpoint = TU_IP_PUBLICA:13231
+AllowedIPs = 10.99.0.0/24, 172.17.50.0/24
+PersistentKeepalive = 25

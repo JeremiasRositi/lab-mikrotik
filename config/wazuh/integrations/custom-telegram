@@ -1,0 +1,5 @@
+#!/bin/sh
+# Wrapper que Wazuh ejecuta para la integración custom-telegram.
+# Destino: /var/ossec/integrations/custom-telegram
+DIR="$(cd "$(dirname "$0")"; pwd -P)"
+exec /var/ossec/framework/python/bin/python3 "$DIR/custom-telegram.py" "$@"

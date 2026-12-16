@@ -1,0 +1,38 @@
+# Secretos y credenciales: NUNCA al repo
+wazuh-passwords.txt
+wazuh-install-files.tar
+*.key
+*.pem
+*.crt
+id_rsa*
+mikrotik_key*
+.env
+*.secret
+
+# Configs reales completas (usar los fragmentos de config/)
+ossec.conf
+zabbix_server.conf
+*.conf.real
+wg-*.conf
+!*.conf.example
+
+# Backups y exports del MikroTik
+*.backup
+*.rsc
+
+# Salidas locales del script de ataques y capturas de tráfico
+evidencia-*/
+pass.txt
+*.pcap
+*.pcapng
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc

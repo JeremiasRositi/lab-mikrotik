@@ -1,0 +1,60 @@
+<!--
+  Fragmentos para /var/ossec/etc/ossec.conf del MANAGER (172.17.50.109).
+  No es un ossec.conf completo: copiar cada bloque dentro de <ossec_config>.
+  Reemplazar TU_TOKEN / TU_API_KEY en el servidor; NO commitear valores reales.
+-->
+<ossec_config>
+
+  <!-- 1. Receptor de syslog del MikroTik (docs/05) -->
+  <remote>
+    <connection>syslog</connection>
+    <port>514</port>
+    <protocol>udp</protocol>
+    <allowed-ips>172.17.50.107</allowed-ips>
+  </remote>
+
+  <!-- 2. Lista blanca: equipo de administración (docs/09) -->
+  <global>
+    <white_list>172.17.50.106</white_list>
+    <!-- Solo para depurar; vuelve a "no" al terminar (llena el disco) -->
+    <logall>no</logall>
+  </global>
+
+  <!-- 3. Respuesta activa: bloquear en la víctima la IP de fuerza bruta SSH -->
+  <active-response>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>5763</rules_id>
+    <timeout>600</timeout>
+  </active-response>
+
+  <!-- 4. Respuesta activa: bloquear al atacante en el MikroTik (docs/09) -->
+  <command>
+    <name>mikrotik-block</name>
+    <executable>mikrotik-block.sh</executable>
+    <timeout_allowed>no</timeout_allowed>
+  </command>
+
+  <active-response>
+    <command>mikrotik-block</command>
+    <location>server</location>
+    <rules_id>5763</rules_id>
+  </active-response>
+
+  <!-- 5. VirusTotal sobre eventos de FIM -->
+  <integration>
+    <name>virustotal</name>
+    <api_key>TU_API_KEY</api_key>
+    <group>syscheck</group>
+    <alert_format>json</alert_format>
+  </integration>
+
+  <!-- 6. Alertas de nivel >= 10 a Telegram -->
+  <integration>
+    <name>custom-telegram</name>
+    <hook_url>https://api.telegram.org/botTU_TOKEN/sendMessage</hook_url>
+    <level>10</level>
+    <alert_format>json</alert_format>
+  </integration>
+
+</ossec_config>

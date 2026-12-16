@@ -1,0 +1,9 @@
+<!--
+  Fragmento para /var/ossec/etc/ossec.conf del AGENTE (víctima 172.17.50.110).
+  Agregar estas líneas DENTRO del bloque <syscheck> que ya existe.
+  Cambiar "ubuntu" por el usuario real.
+-->
+<syscheck>
+  <directories check_all="yes" realtime="yes">/home/ubuntu/importante</directories>
+  <directories check_all="yes" realtime="yes">/root/.ssh</directories>
+</syscheck>

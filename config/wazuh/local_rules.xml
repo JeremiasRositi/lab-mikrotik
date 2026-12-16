@@ -1,0 +1,51 @@
+<!--
+  Reglas locales de Wazuh para el MikroTik del laboratorio.
+  Destino: /var/ossec/etc/rules/local_rules.xml
+  Los IDs desde 100000 están reservados para reglas locales.
+  Probar con /var/ossec/bin/wazuh-logtest antes de reiniciar el manager.
+-->
+<group name="mikrotik,">
+
+  <rule id="100100" level="10">
+    <match>PORTSCAN input:</match>
+    <description>MikroTik: escaneo de puertos detectado</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>network_scan,</group>
+  </rule>
+
+  <rule id="100101" level="4">
+    <match>logged in from</match>
+    <description>MikroTik: login administrativo</description>
+    <group>authentication_success,</group>
+  </rule>
+
+  <rule id="100102" level="8">
+    <match>login failure for user</match>
+    <description>MikroTik: intento de login fallido</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100103" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>100102</if_matched_sid>
+    <description>MikroTik: múltiples logins fallidos (posible fuerza bruta)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <rule id="100104" level="10">
+    <match>HONEYPOT</match>
+    <description>MikroTik: conexión a puerto trampa (honeypot)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>honeypot,</group>
+  </rule>
+
+</group>

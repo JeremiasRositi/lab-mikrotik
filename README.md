@@ -100,10 +100,10 @@ Reglas en [config/wazuh/local_rules.xml](config/wazuh/local_rules.xml).
 | Servidor Ubuntu preparado y disco ampliado | ✅ |
 | Wazuh instalado | ✅ |
 | Zabbix instalado | ✅ |
-| Zabbix por HTTPS en el 8443 | ⬜ |
-| MikroTik: SNMP + syslog + detección de escaneo | ⬜ |
-| Zabbix monitorea el MikroTik | ⬜ |
-| Wazuh recibe y alerta logs del MikroTik | ⬜ |
+| Zabbix por HTTPS en el 8443 | ✅ |
+| MikroTik: SNMP + syslog + detección de escaneo | ✅ |
+| Zabbix monitorea el MikroTik | ✅ |
+| Wazuh recibe y alerta logs del MikroTik | ✅ |
 | Víctima con agentes | ⬜ |
 | Escenarios de ataque documentados | ⬜ |
 | Alertas por Telegram | ⬜ |
